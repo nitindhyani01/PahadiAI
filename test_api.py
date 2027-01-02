@@ -24,6 +24,13 @@ class ApiTests(unittest.TestCase):
         self.client = TestClient(app)
         self.addCleanup(self.client.close)
 
+    def test_web_interface(self):
+        self.assertIn("Hindi to", self.client.get("/").text)
+        for asset in ["style.css", "app.js", "hills.svg"]:
+            self.assertEqual(self.client.get("/assets/" + asset).status_code, 200)
+        for private in ["/processed/vocabulary.csv", "/processed/dictionary.sqlite3", "/api.py"]:
+            self.assertEqual(self.client.get(private).status_code, 404)
+
     def test_health(self):
         self.assertEqual(self.client.get("/health").json(), {"status": "ok", "entries": 1})
 

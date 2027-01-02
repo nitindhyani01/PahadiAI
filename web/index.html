@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PahadiAI · Hindi to Kumaoni Dictionary</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<body>
+<header>
+<a class="brand" href="/" aria-label="PahadiAI home"><svg width="46" height="40" viewBox="0 0 48 40" aria-hidden="true"><circle cx="32" cy="10" r="8" fill="#de7038"/><path fill="currentColor" d="M0 30 17 4l11 16 6-7 14 17-15-9-5 7L17 13Z"/><path fill="currentColor" d="M1 32q12-4 22 2v5Q12 33 1 36zm46 0q-12-4-22 2v5q11-6 22-3z"/></svg>Pahadi<span>AI</span></a>
+<nav><a href="#dictionary">Dictionary</a><a href="#saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg>Saved <small id="count">0</small></a><a href="#about">About</a></nav>
+</header>
+<main>
+<section class="hero" id="hero">
+<div class="overline">कुमाऊँ · UTTARAKHAND</div>
+<h1>Hindi to <em>Kumaoni</em></h1>
+<p>Discover the language of the Kumaon hills, one word at a time.</p>
+<form role="search"><label for="word" class="hidden">Hindi word or phrase in Devanagari</label>
+<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="word" lang="hi" placeholder="Search in Hindi, e.g. पानी" maxlength="100" required autocomplete="off">
+<button type="submit">Search <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></form>
+<div class="tries">Try <button>गाँव</button><button>पेड़</button><button>दूध</button></div>
+</section>
+<section class="content" aria-live="polite">
+<div class="heading"><h2 id="title">Explore words</h2><button id="more" hidden></button></div>
+<div id="results"></div>
+</section>
+<template id="card"><article>
+<div class="row"><span class="symbol"></span><button class="save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></button></div>
+<div class="pair"><div><small>Hindi</small><strong lang="hi"></strong></div><span>→</span><div><small>Kumaoni</small><strong lang="kfy"></strong></div></div>
+<div class="status"></div>
+</article></template>
+</main>
+<footer>Made for Kumaoni learners <span>Hindi → Kumaoni dictionary</span></footer>
+</body></html>

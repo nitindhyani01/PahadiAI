@@ -1,8 +1,11 @@
-"""Run python -m uvicorn api:app and open http://127.0.0.1:8000/docs."""
+"""Run python -m uvicorn api:app and open http://127.0.0.1:8000/."""
 import csv
 import sqlite3
 from contextlib import closing, contextmanager
 
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel
 
@@ -57,3 +60,13 @@ def search(q: str = Query(min_length=1, max_length=100, examples=["पानी"
             translations=[Translation(kumaoni=text, review_status=status) for text, status in matches],
             suggestions=[] if matches else suggest(index, word),
         )
+
+# Expose only the web assets. The vocabulary and SQLite files stay outside this folder.
+
+WEB = Path(__file__).resolve().parent / "web"
+app.mount("/assets", StaticFiles(directory=WEB), name="assets")
+
+
+@app.get("/", include_in_schema=False)
+def homepage():
+    return FileResponse(WEB / "index.html")
